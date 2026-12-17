@@ -1695,8 +1695,8 @@ export function getHomeNodeSummariesSnapshot(): HomeNodeSummary[] {
         online,
         // 首页总览与排序看的是"累计流量"，用探针生命周期的总量；
         // 按周期重置的配额进度另用 trafficUpMonthly / trafficDownMonthly。
-        trafficUp: metrics?.trafficUp ?? 0,
-        trafficDown: metrics?.trafficDown ?? 0,
+        trafficUp: metrics?.trafficUpMonthly ?? 0,
+        trafficDown: metrics?.trafficDownMonthly ?? 0,
         netUp: realtimeNetUp,
         netDown: realtimeNetDown,
       };
