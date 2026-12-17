@@ -266,7 +266,9 @@ export function useNodeCardModel(
     const traffic: TrafficDisplay = {
       fraction: trafficUsage.fraction,
       color: trafficColor,
-      remainingLabel: trafficUsage.unlimited ? "∞" : formatBytes(trafficUsage.remaining),
+      remainingLabel:
+        (trafficUsage.unlimited ? "∞" : formatBytes(trafficUsage.remaining)) +
+        resetCountdownLabel(meta.traffic_reset_day),
       detail: `${trafficUsedLabel} / ${trafficLimitLabel}`,
       tooltip: trafficUsage.unlimited
         ? t("card.trafficTipUnlimited", {
@@ -307,4 +309,19 @@ export function useNodeCardModel(
     pingBuckets,
     trafficTrend,
   ]);
+}
+
+// 流量重置倒数:reset_day 为每月重置日(1-31),算到下个重置日仲有几多日。
+function resetCountdownLabel(resetDay: number): string {
+  if (!resetDay || resetDay < 1 || resetDay > 31) return "";
+  const now = new Date();
+  const today = now.getDate();
+  let days: number;
+  if (today < resetDay) {
+    days = resetDay - today;
+  } else {
+    const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    days = daysInMonth - today + resetDay;
+  }
+  return days === 0 ? " · 今日重置" : ` · ${days}天后重置`;
 }
