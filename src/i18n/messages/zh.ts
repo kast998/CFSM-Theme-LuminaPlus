@@ -51,7 +51,7 @@ export const zh = {
   "home.overviewLabel": "首页总览",
   "home.onlineNodes": "在线节点",
   "home.liveBandwidth": "实时带宽",
-  "home.totalTraffic": "累计流量",
+  "home.totalTraffic": "本月流量",
   "home.assets": "资产概览",
   "home.assetsCalculating": "计算中",
   "home.ratesFailed": "汇率获取失败 · 仅统计人民币",
